@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Page Archiver</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <svg class="icon" viewBox="0 0 20 20" fill="currentColor">
+        <path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/>
+        <path d="M8 11h4M8 14h2" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      </svg>
+      <span>Page Archiver</span>
+    </header>
+
+    <!-- ── Setup view ──────────────────────────────────── -->
+    <div id="setup-view" class="view">
+      <div class="page-info">
+        <span class="info-label">Current page</span>
+        <span id="page-title" class="info-value">Loading…</span>
+        <span id="page-url" class="info-url"></span>
+      </div>
+
+      <div class="field">
+        <label for="dir-name">Save to <code>~/Downloads/</code></label>
+        <input type="text" id="dir-name" placeholder="archive-name" autocomplete="off" spellcheck="false">
+      </div>
+
+      <div class="field">
+        <label for="depth">
+          Crawl depth
+          <span class="hint">0 = this page only, 1 = + linked pages, …</span>
+        </label>
+        <div class="depth-row">
+          <input type="range" id="depth-range" min="0" max="5" value="0">
+          <input type="number" id="depth" min="0" max="5" value="0">
+        </div>
+      </div>
+
+      <div class="field checkboxes">
+        <label class="checkbox-label">
+          <input type="checkbox" id="same-domain" checked>
+          <span>Same domain only</span>
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="strip-scripts" checked>
+          <span>Strip JavaScript</span>
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="include-css">
+          <span>Download stylesheets</span>
+        </label>
+      </div>
+
+      <button id="start-btn" class="btn primary">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 2.5v11l10-5.5L3 2.5z"/></svg>
+        Archive Page
+      </button>
+    </div>
+
+    <!-- ── Progress view ───────────────────────────────── -->
+    <div id="progress-view" class="view hidden">
+      <div class="progress-bar">
+        <div id="progress-fill" class="fill"></div>
+      </div>
+
+      <div class="progress-meta">
+        <span id="stat-pages">Pages: 0</span>
+        <span class="dot">·</span>
+        <span id="stat-images">Images: 0</span>
+        <span class="dot">·</span>
+        <span id="stat-css" class="hidden">CSS: 0 <span class="dot">·</span></span>
+        <span id="stat-errors" class="error-count hidden">0 errors</span>
+      </div>
+
+      <div id="current-url" class="current-url" title=""></div>
+
+      <button id="stop-btn" class="btn secondary">Stop</button>
+    </div>
+
+    <!-- ── Complete view ───────────────────────────────── -->
+    <div id="complete-view" class="view hidden">
+      <div class="result-icon success">✓</div>
+      <h2>Archive Complete</h2>
+      <div id="save-path" class="save-path"></div>
+      <div id="complete-stats" class="result-stats"></div>
+      <div id="error-summary" class="error-summary hidden"></div>
+      <button id="reset-btn" class="btn primary">Archive Another</button>
+    </div>
+
+    <!-- ── Stopped view ────────────────────────────────── -->
+    <div id="stopped-view" class="view hidden">
+      <div class="result-icon warn">◼</div>
+      <h2>Stopped</h2>
+      <div id="stopped-stats" class="result-stats"></div>
+      <button id="stopped-reset-btn" class="btn primary">Start Over</button>
+    </div>
+
+    <!-- ── Error view ──────────────────────────────────── -->
+    <div id="error-view" class="view hidden">
+      <div class="result-icon error">✗</div>
+      <h2>Failed</h2>
+      <div id="error-message" class="error-message"></div>
+      <button id="error-reset-btn" class="btn primary">Try Again</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
